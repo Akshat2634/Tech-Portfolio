@@ -7,17 +7,17 @@ import { usePortfolioMotion } from "./motion-preferences"
 import { BrainCircuit, Code, Database, Layers } from "lucide-react"
 
 const stats = [
-  { value: 2,   suffix: "+",  label: "Years Building",             decimals: 0 },
-  { value: 100, suffix: "+",  label: "Autonomous AI Agents",       decimals: 0 },
-  { value: 10,  suffix: "k+", label: "Enterprise Users Impacted",  decimals: 0 },
-  { value: 3.9, suffix: "",   label: "GPA · MS CS",                decimals: 1 },
+  { value: 6,   suffix: "",   label: "Azure regions for Teams",    decimals: 0 },
+  { value: 80,  suffix: "+",  label: "Enterprise integrations",    decimals: 0 },
+  { value: 10,  suffix: "k+", label: "Documents indexed",          decimals: 0 },
+  { value: 200, suffix: "+",  label: "Test cases per client",      decimals: 0 },
 ]
 
 const whatIDo = [
-  { icon: BrainCircuit, label: "Multi-Agent Orchestration & LLM Evaluation" },
-  { icon: Database,     label: "Hybrid Retrieval RAG · pgvector + BM25 · Reranking" },
-  { icon: Layers,       label: "MCP Integrations Across 80+ Enterprise Tools" },
-  { icon: Code,         label: "Python · FastAPI · LangGraph · DeepAgents" },
+  { icon: BrainCircuit, label: "Multi-agent planning and delegation" },
+  { icon: Database,     label: "Hybrid search and cross-encoder reranking" },
+  { icon: Layers,       label: "Durable workflows and crash recovery" },
+  { icon: Code,         label: "Tool permissions and human approvals" },
 ]
 
 function useCountUp(target: number, decimals: number, shouldStart: boolean, duration = 1800, delay = 0) {
@@ -104,7 +104,18 @@ export default function About() {
       <div className="about-grid">
         <h2 className="chapter-title">About me</h2>
         <div className="bio">
-          <p>I like taking an idea from a rough sketch to something people can use. I earned my master’s in computer science at Stevens. At Intapp, I build AI Coworkers for Celeste. Before that, I was the founding AI engineer at FuturePath AI, building autonomous agents for pharma and finance teams. My work connects multi-agent orchestration, MCP integrations, retrieval, and evaluation — usually with Python, FastAPI, LangGraph, and DeepAgents.</p>
+          <p>
+            An agent sends an email and crashes. Should it try again?
+            At Intapp, I rebuilt our email service around that question.
+            It retries interrupted work until it reaches a step that might send a
+            reply. Past that point, it stops to avoid emailing someone twice.
+          </p>
+          <p className="mt-5">
+            Before Intapp, I was the founding AI engineer at FuturePath AI.
+            Our agents handled 100+ tickets a day for pharma and finance teams.
+            I built the search system and a test suite that checked both the evidence
+            behind each answer and the actions the agent took.
+          </p>
           <ul>
             {whatIDo.map(({ icon: Icon, label }) => (
               <li key={label}><Icon size={18} aria-hidden="true" />{label}</li>

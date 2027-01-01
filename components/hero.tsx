@@ -59,8 +59,8 @@ export default function Hero() {
           <h1>Akshat Sahu<span aria-hidden="true">.</span></h1>
           <p className="role">AI Engineer at <a href="#experience">Intapp</a></p>
           <p className="intro-text">
-            I build AI agents and developer tools. I focus on how agents
-            work together, use tools, and check their results.
+            I build AI agents that keep working after you close the tab
+            and pause when a decision needs your approval.
           </p>
           <div className="hero-actions">
             <a className="action" href="#experience">

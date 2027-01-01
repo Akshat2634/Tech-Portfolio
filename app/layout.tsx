@@ -13,21 +13,28 @@ import { SpeedInsights } from "@vercel/speed-insights/next"
 
 const siteUrl = "https://akshat-sahu.vercel.app"
 
+const description =
+  "AI engineer at Intapp building agents for Microsoft Teams and email. Previously founding AI engineer at FuturePath AI, working on hybrid search and agent evaluation."
+
 export const metadata: Metadata = {
-  title: "Akshat Sahu | Software Engineer",
-  description:
-    "Software Engineer passionate about building and startups. Specializing in production-grade AI agent systems, multi-agent orchestration, and RAG pipelines.",
+  title: "Akshat Sahu | AI Engineer at Intapp",
+  description,
   keywords: [
     "Akshat Sahu",
     "Software Engineer",
     "AI Engineer",
-    "Full Stack Developer",
+    "Intapp",
+    "FuturePath AI",
     "AI Agents",
     "RAG",
-    "LangChain",
+    "Model Context Protocol",
+    "Durable execution",
+    "Hybrid retrieval",
+    "Agent evaluation",
+    "Temporal",
     "LangGraph",
-    "Python",
-    "Next.js",
+    "Redis Streams",
+    "Microsoft Graph",
   ],
   authors: [{ name: "Akshat Sahu" }],
   creator: "Akshat Sahu",
@@ -36,16 +43,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    title: "Akshat Sahu | Software Engineer",
-    description:
-      "Software Engineer passionate about building and startups. Specializing in AI agent systems, multi-agent orchestration, and RAG pipelines.",
+    title: "Akshat Sahu | AI Engineer at Intapp",
+    description,
     siteName: "Akshat Sahu",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Akshat Sahu | Software Engineer",
-    description:
-      "Software Engineer passionate about building and startups. Specializing in AI agent systems and RAG pipelines.",
+    title: "Akshat Sahu | AI Engineer at Intapp",
+    description,
   },
   icons: {
     icon: "/favicon.svg",

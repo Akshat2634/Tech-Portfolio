@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og"
 
-export const alt = "Akshat Sahu — Software Engineer"
+export const alt = "Akshat Sahu — AI Engineer at Intapp"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
@@ -56,7 +56,7 @@ export default async function Image() {
             marginBottom: 24,
           }}
         >
-          Software Engineer
+          AI Engineer at Intapp
         </div>
         <div
           style={{
@@ -67,7 +67,7 @@ export default async function Image() {
             lineHeight: 1.5,
           }}
         >
-          AI Agent Systems · Multi-Agent Orchestration · RAG Pipelines
+          Durable workflows · Hybrid search · Agent evaluation
         </div>
       </div>
     ),
