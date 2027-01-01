@@ -9,7 +9,6 @@ import {
   FileText,
   AudioLines,
   ListChecks,
-  Mail,
   ArrowUpRight,
   type LucideIcon,
 } from "lucide-react"
@@ -17,11 +16,9 @@ import { usePortfolioMotion } from "./motion-preferences"
 import { ease } from "@/lib/animations"
 
 export function StackConstellation({
-  name,
   skills,
   icon: Icon,
 }: {
-  name: string
   skills: string[]
   icon: LucideIcon
 }) {
@@ -31,7 +28,7 @@ export function StackConstellation({
       <div className="stack-orbit" />
       <div className="stack-orbit orbit-inner" />
       <svg viewBox="0 0 280 240" fill="none">
-        <path d="M140 120L65 45M140 120L222 95M140 120L115 207" />
+        <path d="M76 120L56 38M76 120L215 120M76 120L72 203" />
       </svg>
       <motion.div
         className="stack-center"
@@ -52,7 +49,6 @@ export function StackConstellation({
           {skill}
         </motion.span>
       ))}
-      <span className="stack-coordinate">{name.toUpperCase()} / STACK MAP</span>
     </div>
   )
 }
@@ -190,29 +186,7 @@ export function ProjectWorkflow({ kind }: { kind: keyof typeof workflows }) {
 export function ContactSignal() {
   return (
     <div className="contact-signal" aria-hidden="true">
-      <div className="signal-copy">
-        <span>SAY HELLO</span>
-        <strong>
-          Have something in mind?
-          <br />
-          I’d love to hear it.
-        </strong>
-      </div>
-      <div className="signal-launch">
-        <div className="signal-orbit" />
-        <div className="signal-orbit signal-orbit-two" />
-        <div className="signal-envelope">
-          <span className="signal-letter">
-            <span>LET’S TALK</span>
-            <i />
-            <i />
-            <ArrowUpRight size={26} />
-          </span>
-          <Mail size={80} strokeWidth={0.8} />
-        </div>
-        <span className="signal-spark spark-one">+</span>
-        <span className="signal-spark spark-two">+</span>
-      </div>
+      <span className="signal-envelope"><ArrowUpRight size={44} strokeWidth={1.3} /></span>
     </div>
   )
 }

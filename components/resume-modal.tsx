@@ -40,14 +40,14 @@ export default function ResumeModal({
                 transition={{ duration: 0.2, ease }}
               >
                 <motion.div
-                  className="relative w-full max-w-5xl h-[92vh] flex flex-col rounded-2xl glass glass-strong shadow-2xl shadow-primary/10 overflow-hidden"
+                  className="relative w-full max-w-5xl h-[92vh] flex flex-col panel shadow-2xl shadow-primary/10 overflow-hidden"
                   initial={{ opacity: 0, scale: 0.96, y: 12 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.97, y: 8 }}
                   transition={{ duration: 0.28, ease }}
                 >
                   {/* Top accent gradient */}
-                  <div className="h-1 bg-gradient-to-r from-primary via-accent to-primary shrink-0" />
+                  <div className="h-1 bg-primary shrink-0" />
 
                   {/* Header */}
                   <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3 glass-thin shrink-0">
@@ -87,7 +87,7 @@ export default function ResumeModal({
                         aria-label="Download resume"
                         onClick={() => track("resume_download")}
                       >
-                        <Button className="h-9 px-3.5 sm:px-4 text-[13px] font-semibold rounded-lg bg-gradient-to-r from-primary to-accent/80 hover:from-primary/90 hover:to-accent/70 text-white shadow-md shadow-primary/20 hover:shadow-primary/30 transition-all duration-200">
+                        <Button className="h-9 px-3.5 sm:px-4 text-[13px] font-semibold rounded-lg bg-gradient-to-r from-primary to-accent/80 hover:from-primary/90 hover:to-accent/70 text-primary-foreground shadow-md shadow-primary/20 hover:shadow-primary/30 transition-all duration-200">
                           <Download className="h-4 w-4 sm:mr-1.5" />
                           <span className="hidden sm:inline">Download</span>
                         </Button>

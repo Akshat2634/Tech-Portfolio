@@ -1,25 +1,15 @@
 import type React from "react"
+import "@fontsource-variable/dm-sans"
+import "@fontsource-variable/newsreader"
+import "@fontsource/la-belle-aurore/latin.css"
 import "@/app/globals.css"
+import "@/app/intro.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { ResumeModalProvider } from "@/components/resume-modal-provider"
-import AmbientField from "@/components/ambient-field"
 import { MotionPreferences } from "@/components/motion-preferences"
-import { Inter, JetBrains_Mono } from "next/font/google"
 import type { Metadata } from "next"
 import { Analytics } from "@vercel/analytics/react"
 import { SpeedInsights } from "@vercel/speed-insights/next"
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-})
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-})
 
 const siteUrl = "https://akshat-sahu.vercel.app"
 
@@ -72,10 +62,9 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head />
-      <body className={`${inter.variable} ${jetbrainsMono.variable} font-sans`}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+      <body className="font-sans">
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
           <MotionPreferences>
-            <AmbientField />
             <ResumeModalProvider>
               {children}
               <Analytics />

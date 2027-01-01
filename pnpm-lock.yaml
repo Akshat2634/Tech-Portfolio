@@ -8,6 +8,15 @@ importers:
 
   .:
     dependencies:
+      '@fontsource-variable/dm-sans':
+        specifier: ^6.0.2
+        version: 6.0.2
+      '@fontsource-variable/newsreader':
+        specifier: ^6.0.3
+        version: 6.0.3
+      '@fontsource/la-belle-aurore':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@radix-ui/react-dialog':
         specifier: ^1.1.15
         version: 1.1.15(@types/react-dom@19.1.1(@types/react@19.1.0))(@types/react@19.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
@@ -90,6 +99,15 @@ packages:
 
   '@emotion/memoize@0.9.0':
     resolution: {integrity: sha512-30FAj7/EoJ5mwVPOWhAyCX+FPfMDrVecJAM+Iw9NRoSl4BBAQeqj4cApHHUXOVvIPgLVDsCFoz/hGD+5QQD1GQ==}
+
+  '@fontsource-variable/dm-sans@6.0.2':
+    resolution: {integrity: sha512-YUmSt85eXsQp4d9QtHAVQcXWaPfL9YSSTeF2P1wIcBJZ6XbcczKXuif+/r8tW7IFpk7hgtbugrqCRNv5160fFA==}
+
+  '@fontsource-variable/newsreader@6.0.3':
+    resolution: {integrity: sha512-Fnlorab32O2xWW3mfOSOHkgKdWSNQiXZmtFu6gSnStET/n8AdLNe0VV7SJOj84xpqExI7WJj33VZlrgkv3IO9A==}
+
+  '@fontsource/la-belle-aurore@6.0.0':
+    resolution: {integrity: sha512-TFJOFs0xXoXS1Hda3gOQ5TFcFv7bawnDUkS/KYQ3yRKBgFux9OkBGdywk0XzwHKi+WMaOsWazQrpq6Zlv/1ZEA==}
 
   '@img/colour@1.0.0':
     resolution: {integrity: sha512-A5P/LfWGFSl6nsckYtjw9da+19jB8hkJ6ACTGcDfEJ0aE+l2n2El7dsVM7UVHZQ9s2lmYMWlrS21YLy2IR1LUw==}
@@ -1243,6 +1261,12 @@ snapshots:
 
   '@emotion/memoize@0.9.0':
     optional: true
+
+  '@fontsource-variable/dm-sans@6.0.2': {}
+
+  '@fontsource-variable/newsreader@6.0.3': {}
+
+  '@fontsource/la-belle-aurore@6.0.0': {}
 
   '@img/colour@1.0.0':
     optional: true

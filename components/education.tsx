@@ -2,24 +2,19 @@
 
 import { motion } from "motion/react"
 import SectionHeading from "./section-heading"
-import { LearningSculpture } from "./journey-scenes"
-import { usePortfolioMotion } from "./motion-preferences"
 import { CompanyLogo } from "./company-logo"
 import { Calendar, MapPin, Star } from "lucide-react"
 import { useGlassReveal } from "@/lib/animations"
 
 const degreeConfig: Record<string, {
-  gradient: string
   badge: string
   badgeColor: string
 }> = {
   "Master of Science in Computer Science": {
-    gradient: "from-primary to-accent",
     badge: "MS · Graduate",
     badgeColor: "bg-primary/10 text-primary border-primary/20",
   },
   "Bachelor of Engineering in Information Technology": {
-    gradient: "from-accent/70 to-primary/50",
     badge: "BE · Undergraduate",
     badgeColor: "bg-accent/10 text-accent border-accent/20",
   },
@@ -27,7 +22,6 @@ const degreeConfig: Record<string, {
 
 export default function Education() {
   const reveal = useGlassReveal()
-  const { enabled } = usePortfolioMotion()
   const educationData = [
     {
       institution: "Stevens Institute of Technology",
@@ -50,19 +44,16 @@ export default function Education() {
   ]
 
   return (
-    <section id="education" className="py-24 glass-scrim">
+    <section id="education" className="py-20">
       <div className="container mx-auto max-w-5xl px-4 md:px-8">
-        <SectionHeading title="Education" subtitle="Academic background" />
-        <LearningSculpture />
+        <SectionHeading title="Education" />
 
         <div className="space-y-6 max-w-3xl mx-auto">
           {educationData.map((edu, index) => {
             const config = degreeConfig[edu.degree]
             return (
               <motion.div className="education-entry" key={index} variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-60px" }}>
-                <div className="education-card glass rounded-xl overflow-hidden group">
-                  {/* Top gradient bar */}
-                  <motion.div className={`h-1 bg-gradient-to-r ${config.gradient}`} style={{ originX: 0 }} initial={enabled ? { scaleX: 0 } : false} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: .8, delay: index * .12 }} />
+                <div className="education-card panel rounded-xl overflow-hidden group">
 
                   <div className="p-6">
                     <div className="flex items-start gap-4">

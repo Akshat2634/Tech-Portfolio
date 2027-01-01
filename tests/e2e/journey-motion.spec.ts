@@ -1,16 +1,16 @@
 import { test, expect } from "@playwright/test"
 
 const scenes = [
-  [".portrait-composition", ".token-build"],
-  [".career-flight", ".career-courier"],
+  [".intro", ".prints"],
+  [".bio", "ul"],
   [".experience-entry", ".career-card"],
-  [".learning-scene", ".learning-book"],
   [".education-entry", ".education-card"],
+  ["#skills", ".stack-orbit"],
   [".contact-signal", ".signal-envelope"],
   [".portfolio-footer", ".footer-name-first"],
 ] as const
 
-test("every lower section has a graphic that scrubs with document scrolling", async ({
+test("the cover and chapter transitions follow document scrolling", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 960 })
@@ -39,12 +39,13 @@ test("every lower section has a graphic that scrubs with document scrolling", as
       )
     }
     const initial = await pose()
-    await place(700)
+    const enteringTop = source === ".intro" ? -150 : 820
+    await place(enteringTop)
     await expect
       .poll(pose, { message: `${source} must move into view` })
       .not.toBe(initial)
     const entering = await pose()
-    await place(350)
+    await place(source === ".intro" ? -320 : 350)
     await expect
       .poll(pose, {
         message: `${source} must continue moving as the page scrolls`,
