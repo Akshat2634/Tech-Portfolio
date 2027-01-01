@@ -67,7 +67,7 @@ export default async function Image() {
             lineHeight: 1.5,
           }}
         >
-          Durable workflows · Hybrid search · Agent evaluation
+          Agent memory · Hybrid retrieval · Multi-agent systems
         </div>
       </div>
     ),

@@ -104,9 +104,9 @@ test("reduced motion presents all cinematic chapters in normal document flow", a
   )
   await expect(page.locator(".film-sticky")).toHaveCSS("position", "relative")
   for (const title of [
-    "Close the tab. Work continues.",
-    "How does it pick a tool?",
-    "One approval, one action.",
+    "Your usual format.",
+    "Your firm’s definitions.",
+    "A team of specialists.",
   ]) {
     await expect(
       page.getByRole("heading", { name: title, exact: true }),

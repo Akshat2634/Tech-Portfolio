@@ -30,8 +30,11 @@ const skillCategories = [
     skills: [
       { name: "RAG",                       core: true },
       { name: "Hybrid Search",             core: true },
+      { name: "FAISS",                     core: true },
       { name: "Cross-Encoder Reranking",   core: true },
-      { name: "AI Agents",                 core: true },
+      { name: "Agent Memory",              core: true },
+      { name: "Context Engineering",        core: true },
+      { name: "Entity Resolution",          core: false },
       { name: "Multi-Agent Orchestration", core: true },
       { name: "Dynamic Tool Selection",     core: false },
       { name: "Human-in-the-Loop Approval", core: false },
@@ -48,7 +51,9 @@ const skillCategories = [
     icon: LayoutGrid,
     iconColor: "text-accent bg-accent/10",
     skills: [
-      { name: "LangGraph",               core: true },
+      { name: "LangGraph",              core: true },
+      { name: "LangMem",                core: true },
+      { name: "LiteLLM",                core: true },
       { name: "DeepAgents",              core: true },
       { name: "LangChain",               core: true },
       { name: "DeepEval",                core: true },

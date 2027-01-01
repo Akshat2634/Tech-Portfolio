@@ -20,7 +20,7 @@ export type Experience = {
 export const coreSkills = new Set([
   "RAG", "Hybrid Search", "Cross-Encoder Reranking", "LangGraph", "DeepAgents",
   "MCP", "DeepEval", "RAGAS", "Langfuse", "pgvector", "FastAPI", "Python",
-  "Temporal", "Redis Streams", "Microsoft Graph",
+  "Temporal", "Redis Streams", "LangMem", "FAISS", "LiteLLM",
 ])
 
 export const experiences: Experience[] = [
@@ -33,18 +33,19 @@ export const experiences: Experience[] = [
     period: "July 2026 — Present",
     periodShort: "2026 — Now",
     summary:
-      "I build AI agents for Microsoft Teams and email at Intapp. They coordinate tasks across a firm’s tools, keep track of work across conversations, and ask people to approve sensitive actions.",
-    impact: ["6 Azure regions", "~1,190 automated tests", "Parallel workflows"],
+      "I develop Intapp’s AI platform for professional and financial services firms. My work spans agent memory, knowledge retrieval, and orchestration across enterprise tools.",
+    impact: ["Episodic memory", "Multi-agent orchestration", "Durable execution"],
     responsibilities: [
-      "Took the Teams agent from prototype to production as its primary developer. It streams answers with citations and uses Microsoft Graph to handle attachments and OneDrive exports.",
-      "Replaced serial email processing with a Temporal workflow per conversation. Independent threads run in parallel while messages within each thread stay in order.",
-      "Built private approval cards in Teams. Each decision applies to one tool call, and Redis locks keep two workers from recording the same decision twice.",
-      "Stopped the orchestrator from calling the LLM repeatedly on unchanged projects. Added per-tenant call limits and metrics that explain when it runs or skips a model call.",
-      "Used asyncio to load tools from up to 10 MCP servers concurrently. Alongside other changes, this helped cut median time to first response in development from 64–91 seconds to about 7 seconds.",
+      "Built long-term user memory with Temporal and pgvector. Retrieval ranks past decisions by relevance and recency within each user’s account and firm. Background jobs check recent deletions before saving a memory again.",
+      "Developed a versioned ontology for each firm. Hybrid search maps names and aliases to business entities so agents can apply the right relationships, metrics, and business rules.",
+      "Built an orchestrator that can run up to five specialist agents in parallel. They share files but keep separate conversation histories. Replaying the parent run reuses completed results.",
+      "Combined BM25 and FAISS rankings with reciprocal rank fusion. Agents can search hundreds of permitted tools without loading every definition into the prompt.",
+      "Made agent runs resumable with Redis Streams and PostgreSQL checkpoints. Users can switch devices and pick up a live task without losing progress or starting over.",
+      "Parallelized tool discovery across MCP servers with asyncio. This contributed to a drop in median time to first response in development from 64–91 seconds to about 7 seconds.",
     ],
     skills: [
-      "Temporal", "Redis Streams", "Microsoft Graph", "Adaptive Cards",
-      "MCP", "OAuth 2.0", "PostgreSQL", "Azure DevOps",
+      "LangGraph", "LangMem", "pgvector", "Temporal", "Redis Streams",
+      "MCP", "FAISS", "BM25", "LiteLLM", "Azure",
     ],
   },
   {

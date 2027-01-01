@@ -10,7 +10,7 @@ The default palette uses cream paper, dark type and a peach underline. The heade
 
 ## Scroll cinema
 
-`system-story.tsx` provides one large CSS 3D sculpture. On supported browsers, the section spans 220svh, with 120svh of pinned travel. Native CSS view timelines continuously rotate the camera, separate and reposition the layers, gather a goal and specialist agents, and reveal the autonomy layer. Scrolling backward reverses every pose. Each chapter uses the same third of the scroll distance for its text and progress line. On phones and tablets the diagram fits between the text and chapter controls. Chapter buttons scroll to the relevant point and support keyboard activation.
+`system-story.tsx` provides one large CSS 3D sculpture. On supported browsers, the section spans 220svh, with 120svh of pinned travel. The client report example connects personal memory, firm-specific context, and specialist agents. Native CSS view timelines rotate the diagram and separate its layers. Scrolling backward reverses every pose. Each chapter uses the same third of the scroll distance for its text and progress line. On phones and tablets the diagram fits between the text and chapter controls. Chapter buttons scroll to the relevant point and support keyboard activation.
 
 Native scroll timelines move the diagram and chapter progress bars without per-frame React updates. Only the current chapter is visible while the stage is pinned. Gradients and shadows remain static. Windows up to 600px tall, unsupported browsers, and motion-off mode present all three chapters in normal document flow. The persistent pause control honors the operating system's reduced-motion preference.
 

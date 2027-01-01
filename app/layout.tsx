@@ -14,7 +14,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next"
 const siteUrl = "https://akshat-sahu.vercel.app"
 
 const description =
-  "AI engineer at Intapp building agents for Microsoft Teams and email. Previously founding AI engineer at FuturePath AI, working on hybrid search and agent evaluation."
+  "AI engineer at Intapp building long-term agent memory, hybrid retrieval, and multi-agent orchestration. Previously founding AI engineer at FuturePath AI."
 
 export const metadata: Metadata = {
   title: "Akshat Sahu | AI Engineer at Intapp",
@@ -34,7 +34,10 @@ export const metadata: Metadata = {
     "Temporal",
     "LangGraph",
     "Redis Streams",
-    "Microsoft Graph",
+    "Long-term agent memory",
+    "Multi-agent orchestration",
+    "Entity resolution",
+    "pgvector",
   ],
   authors: [{ name: "Akshat Sahu" }],
   creator: "Akshat Sahu",

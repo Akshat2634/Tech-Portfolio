@@ -7,17 +7,17 @@ import { usePortfolioMotion } from "./motion-preferences"
 import { BrainCircuit, Code, Database, Layers } from "lucide-react"
 
 const stats = [
-  { value: 6,   suffix: "",   label: "Azure regions for Teams",    decimals: 0 },
-  { value: 80,  suffix: "+",  label: "Enterprise integrations",    decimals: 0 },
-  { value: 10,  suffix: "k+", label: "Documents indexed",          decimals: 0 },
-  { value: 200, suffix: "+",  label: "Test cases per client",      decimals: 0 },
+  { value: 26,  suffix: "",   label: "Built-in agent skills",     decimals: 0 },
+  { value: 80,  suffix: "+",  label: "Enterprise integrations",   decimals: 0 },
+  { value: 10,  suffix: "k+", label: "Documents indexed",         decimals: 0 },
+  { value: 200, suffix: "+",  label: "Test cases per client",     decimals: 0 },
 ]
 
 const whatIDo = [
-  { icon: BrainCircuit, label: "Multi-agent planning and delegation" },
-  { icon: Database,     label: "Hybrid search and cross-encoder reranking" },
-  { icon: Layers,       label: "Durable workflows and crash recovery" },
-  { icon: Code,         label: "Tool permissions and human approvals" },
+  { icon: BrainCircuit, label: "Long-term memory and personalization" },
+  { icon: Database,     label: "Entity resolution and hybrid retrieval" },
+  { icon: Layers,       label: "Multi-agent orchestration" },
+  { icon: Code,         label: "Tool discovery and LLM evaluation" },
 ]
 
 function useCountUp(target: number, decimals: number, shouldStart: boolean, duration = 1800, delay = 0) {
@@ -105,16 +105,18 @@ export default function About() {
         <h2 className="chapter-title">About me</h2>
         <div className="bio">
           <p>
-            An agent sends an email and crashes. Should it try again?
-            At Intapp, I rebuilt our email service around that question.
-            It retries interrupted work until it reaches a step that might send a
-            reply. Past that point, it stops to avoid emailing someone twice.
+            I’m an AI engineer at Intapp, where I build long-term memory for agents
+            used by professional and financial services firms. When an analyst asks
+            for “active clients in my usual format,” the agent needs two things:
+            the analyst’s reporting preferences and the firm’s definition of an
+            active client. I work on how it retrieves both while keeping personal
+            memory private.
           </p>
           <p className="mt-5">
-            Before Intapp, I was the founding AI engineer at FuturePath AI.
-            Our agents handled 100+ tickets a day for pharma and finance teams.
-            I built the search system and a test suite that checked both the evidence
-            behind each answer and the actions the agent took.
+            As the founding AI engineer at FuturePath AI, I built search and evaluation
+            systems for agents that handled 100+ tickets a day in pharma and finance.
+            Our tests checked which sources supported each answer, which tools the
+            agent called, and whether it finished the task.
           </p>
           <ul>
             {whatIDo.map(({ icon: Icon, label }) => (

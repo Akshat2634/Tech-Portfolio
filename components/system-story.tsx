@@ -16,25 +16,25 @@ import { MotionToggle, usePortfolioMotion } from "./motion-preferences"
 
 const chapters = [
   {
-    label: "WORKFLOW",
-    title: "Close the tab. Work continues.",
+    label: "MEMORY",
+    title: "Your usual format.",
     description:
-      "I run the agent in the background and save its events in Redis Streams. When you reconnect, the chat picks up where you left off.",
-    stack: "Redis Streams · Server-sent events",
+      "Ask for a client report in your usual format. The agent can retrieve your layout preferences from a past conversation.",
+    stack: "Episodic memory · pgvector · Temporal",
   },
   {
-    label: "TOOLS",
-    title: "How does it pick a tool?",
+    label: "CONTEXT",
+    title: "Your firm’s definitions.",
     description:
-      "I combine keyword and vector search to rank tools for each task. The agent only sees tools you have permission to use.",
-    stack: "BM25 · FAISS · Reciprocal rank fusion",
+      "Who counts as an active client? The agent looks up your firm’s definition and applies it to the report.",
+    stack: "Entity resolution · Hybrid search · Ontologies",
   },
   {
-    label: "APPROVAL",
-    title: "One approval, one action.",
+    label: "AGENTS",
+    title: "A team of specialists.",
     description:
-      "I tie each Teams approval to one tool call. If a task needs three approvals, the agent waits for all three decisions.",
-    stack: "Adaptive Cards · Distributed locks",
+      "One agent can research the client while another reads the files. The lead agent combines their findings into a report.",
+    stack: "Parallel execution · Context isolation",
   },
 ]
 
@@ -46,33 +46,33 @@ function SystemSculpture() {
       <div className="film-engine">
         <div className="film-plane plane-action">
           <div className="plane-chrome">
-            <span>03 / APPROVAL</span>
+            <span>03 / AGENTS</span>
             <Braces size={18} />
           </div>
           <div className="plane-tool-row">
             <span>
               <Braces size={26} />
-              Request
+              Research
             </span>
             <i />
             <span>
               <Check size={26} />
-              Review
+              Read files
             </span>
           </div>
           <div className="plane-result">
             <Check size={13} />
-            <span>Match the request to the action</span>
+            <span>Combine specialist findings</span>
           </div>
           <div className="plane-result">
             <Check size={13} />
-            <span>Resume after all decisions arrive</span>
+            <span>Return one client report</span>
           </div>
-          <div className="plane-edge">REQUEST / REVIEW / RESUME</div>
+          <div className="plane-edge">DELEGATE / GATHER / COMBINE</div>
         </div>
         <div className="film-plane plane-agents">
           <div className="plane-chrome">
-            <span>02 / TOOLS</span>
+            <span>02 / CONTEXT</span>
             <Network size={18} />
           </div>
           <svg className="plane-circuit" viewBox="0 0 340 340" fill="none">
@@ -84,24 +84,24 @@ function SystemSculpture() {
           </svg>
           <div className="film-chip">
             <Network size={46} strokeWidth={1} />
-            <strong>TOOL SEARCH</strong>
-            <span>SEARCH · RANK · LOAD</span>
+            <strong>FIRM KNOWLEDGE</strong>
+            <span>MATCH · LINK · GROUND</span>
           </div>
-          <span className="agent-coordinate agent-planner">KEYWORD</span>
-          <span className="agent-coordinate agent-research">VECTOR</span>
-          <span className="agent-coordinate agent-execute">RANKING</span>
-          <div className="plane-edge">KEYWORD AND VECTOR SEARCH</div>
+          <span className="agent-coordinate agent-planner">ENTITY</span>
+          <span className="agent-coordinate agent-research">RULES</span>
+          <span className="agent-coordinate agent-execute">METRIC</span>
+          <div className="plane-edge">ENTITIES AND BUSINESS RULES</div>
         </div>
         <div className="film-plane plane-knowledge">
           <div className="plane-chrome">
-            <span>01 / WORKFLOW</span>
+            <span>01 / MEMORY</span>
             <Target size={18} />
           </div>
           <div className="plane-documents">
             {[
-              { icon: Target, label: "START" },
-              { icon: BrainCircuit, label: "SAVE" },
-              { icon: Zap, label: "RESUME" },
+              { icon: Target, label: "RECALL" },
+              { icon: BrainCircuit, label: "RANK" },
+              { icon: Zap, label: "SELECT" },
             ].map(({ icon: Icon, label }, index) => (
               <div key={index} className={`plane-document document-${index}`}>
                 <Icon size={25} strokeWidth={1.2} />
@@ -113,27 +113,27 @@ function SystemSculpture() {
           </div>
           <div className="plane-context">
             <span />
-            <strong>RECONNECT WHERE YOU LEFT OFF</strong>
+            <strong>RELEVANT PAST WORK</strong>
           </div>
-          <div className="plane-edge">START / SAVE / RESUME</div>
+          <div className="plane-edge">RECALL / RANK / SELECT</div>
         </div>
         <div className="film-spine" />
       </div>
       <div className="film-fragment fragment-one">
         <Target size={17} />
-        <span>Background run</span>
+        <span>User preferences</span>
       </div>
       <div className="film-fragment fragment-two">
         <Users size={17} />
-        <span>Saved events</span>
+        <span>Past decisions</span>
       </div>
       <div className="film-fragment fragment-three">
         <Braces size={17} />
-        <span>Tool request</span>
+        <span>Specialist agents</span>
       </div>
       <div className="film-fragment fragment-four">
         <Check size={17} />
-        <span>Human approval</span>
+        <span>Client report</span>
       </div>
     </div>
   )
@@ -175,17 +175,17 @@ export default function SystemStory() {
       aria-labelledby="systems-heading"
     >
       <h2 id="systems-heading" className="sr-only">
-        How I design AI agents
+        How agents update a client report
       </h2>
       <div className="film-sticky">
         <div className="film-topline">
-          <span>HOW I DESIGN AI AGENTS</span>
+          <span>UPDATING A CLIENT REPORT</span>
           <MotionToggle />
         </div>
         <div className="film-ghost" aria-hidden="true">
-          <span>RUN</span>
-          <span>FIND</span>
-          <span>REVIEW</span>
+          <span>RECALL</span>
+          <span>LINK</span>
+          <span>BUILD</span>
         </div>
         <SystemSculpture />
         <div className="film-copy-track">
@@ -208,7 +208,7 @@ export default function SystemStory() {
           ))}
         </div>
         <div className="film-bottomline">
-          <nav className="film-chapters" aria-label="How I design AI agents">
+          <nav className="film-chapters" aria-label="How agents update a client report">
             {chapters.map((chapter, index) => (
               <button
                 key={chapter.label}
@@ -222,7 +222,7 @@ export default function SystemStory() {
             ))}
           </nav>
           <span className="film-scroll-hint">
-            <ArrowDown size={13} /> SCROLL THROUGH A TASK
+            <ArrowDown size={13} /> SCROLL TO EXPLORE
           </span>
           <a href="#contact">
             Let’s connect <ArrowUpRight size={15} />
