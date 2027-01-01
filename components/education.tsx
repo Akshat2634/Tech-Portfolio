@@ -1,10 +1,8 @@
 "use client"
 
-import { motion } from "motion/react"
 import SectionHeading from "./section-heading"
 import { CompanyLogo } from "./company-logo"
 import { Calendar, MapPin, Star } from "lucide-react"
-import { useGlassReveal } from "@/lib/animations"
 
 const degreeConfig: Record<string, {
   badge: string
@@ -21,7 +19,6 @@ const degreeConfig: Record<string, {
 }
 
 export default function Education() {
-  const reveal = useGlassReveal()
   const educationData = [
     {
       institution: "Stevens Institute of Technology",
@@ -52,7 +49,7 @@ export default function Education() {
           {educationData.map((edu, index) => {
             const config = degreeConfig[edu.degree]
             return (
-              <motion.div className="education-entry" key={index} variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-60px" }}>
+              <div className="education-entry" key={index}>
                 <div className="education-card panel rounded-xl overflow-hidden group">
 
                   <div className="p-6">
@@ -100,7 +97,7 @@ export default function Education() {
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             )
           })}
         </div>

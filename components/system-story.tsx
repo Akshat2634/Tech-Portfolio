@@ -162,7 +162,7 @@ export default function SystemStory() {
     const start = element.getBoundingClientRect().top + window.scrollY
     const distance = element.offsetHeight - window.innerHeight
     window.scrollTo({
-      top: start + distance * [0.08, 0.48, 0.87][index],
+      top: start + distance * ((index + 0.5) / chapters.length),
       behavior: "smooth",
     })
   }

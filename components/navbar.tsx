@@ -15,14 +15,11 @@ export default function Navbar() {
   const menu = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    const reversed = [...links].reverse()
+    const sections = Array.from(document.querySelectorAll("main > section[id]")).reverse()
     function update() {
       setScrolled(window.scrollY > 36)
-      const current = reversed.find(link => {
-        const section = document.getElementById(link.toLowerCase())
-        return section && section.getBoundingClientRect().top <= 110
-      })
-      setActive(current ?? "")
+      const current = sections.find(section => section.getBoundingClientRect().top <= 110)
+      setActive(current?.id ?? "")
     }
     update()
     window.addEventListener("scroll", update, { passive: true })
@@ -52,7 +49,7 @@ export default function Navbar() {
         </button>
         <nav id="navigation" aria-label="Main" className={expanded ? "expanded" : ""}>
           {links.map(link => (
-            <a key={link} href={`#${link.toLowerCase()}`} aria-current={active === link ? "location" : undefined}
+            <a key={link} href={`#${link.toLowerCase()}`} aria-current={active === link.toLowerCase() ? "location" : undefined}
               onClick={() => setExpanded(false)}>{link}</a>
           ))}
           <button

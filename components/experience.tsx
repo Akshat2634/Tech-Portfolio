@@ -7,11 +7,10 @@ import { usePortfolioMotion } from "./motion-preferences"
 import { CompanyLogo } from "./company-logo"
 import { Calendar, MapPin, ChevronRight, ChevronDown } from "lucide-react"
 import { experiences, coreSkills } from "@/lib/experience-data"
-import { ease, useGlassReveal } from "@/lib/animations"
+import { ease } from "@/lib/animations"
 import { cn } from "@/lib/utils"
 
 export default function Experience() {
-  const reveal = useGlassReveal()
   const { enabled } = usePortfolioMotion()
   // The current role (index 0) starts open; the rest collapse for a scannable list.
   const [openSet, setOpenSet] = useState<Set<number>>(() => new Set([0]))
@@ -46,12 +45,8 @@ export default function Experience() {
             const hasHighlights = exp.responsibilities.length > 0
 
             return (
-              <motion.div
+              <div
                 key={exp.slug}
-                variants={reveal}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-60px" }}
                 className="experience-entry grid grid-cols-1 md:grid-cols-[auto_1fr] gap-0 md:gap-6"
               >
                 {/* Left rail: dot + connecting line */}
@@ -198,7 +193,7 @@ export default function Experience() {
                     )}
                   </AnimatePresence>
                 </div>
-              </motion.div>
+              </div>
             )
           })}
         </div>

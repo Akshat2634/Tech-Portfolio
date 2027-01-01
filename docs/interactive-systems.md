@@ -10,13 +10,13 @@ The default palette uses cream paper, dark type and a peach underline. The heade
 
 ## Scroll cinema
 
-`system-story.tsx` provides one large CSS 3D sculpture. On supported browsers, its stage stays pinned for 220 viewport heights (240 on phones). Native CSS view timelines continuously rotate the camera, separate and reposition the layers, gather a goal and specialist agents, and reveal the autonomy layer. Scrolling backward reverses every pose. Chapter copy and large background words transition with the same timeline. Chapter buttons scroll to the relevant point and support keyboard activation.
+`system-story.tsx` provides one large CSS 3D sculpture. On supported browsers, the section spans 220svh, with 120svh of pinned travel. Native CSS view timelines continuously rotate the camera, separate and reposition the layers, gather a goal and specialist agents, and reveal the autonomy layer. Scrolling backward reverses every pose. Each chapter uses the same third of the scroll distance for its text and progress line. On phones and tablets the diagram fits between the text and chapter controls. Chapter buttons scroll to the relevant point and support keyboard activation.
 
-The diagram has no scroll-event listeners, per-frame React updates, or chapter threshold jumps. Animated properties are transforms and opacity. Gradients and shadows remain static. Short phone landscapes, unsupported browsers, and motion-off mode present all three chapters in normal document flow. The persistent pause control honors the operating system's reduced-motion preference.
+Native scroll timelines move the diagram and chapter progress bars without per-frame React updates. Only the current chapter is visible while the stage is pinned. Gradients and shadows remain static. Windows up to 600px tall, unsupported browsers, and motion-off mode present all three chapters in normal document flow. The persistent pause control honors the operating system's reduced-motion preference.
 
 ## Other interactions
 
-- The biography, experience, education, skills, contact link and footer use CSS view timelines. The timeline rail fills as each role passes through the viewport. Turning off motion or requesting reduced motion keeps these elements still.
+- The biography, experience, education, skills, contact link and footer use CSS view timelines. Work and education entries follow scroll in either direction without a second timed reveal. The timeline rail fills as each role passes through the viewport. Turning off motion or requesting reduced motion keeps these elements still.
 - Experience buttons expand individual roles. Skill category buttons update the list and the three example tools together.
 - The résumé dialog previews the local PDF and offers separate open and download actions. The contact form posts to Formspree.
 

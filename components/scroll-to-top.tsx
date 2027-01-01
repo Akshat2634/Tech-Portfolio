@@ -21,7 +21,7 @@ export function ScrollToTop() {
     <AnimatePresence>
       {isVisible && (
         <motion.div
-          className="fixed bottom-4 right-3 sm:right-6 sm:bottom-6 z-40"
+          className="return-link fixed bottom-4 right-3 sm:right-6 sm:bottom-6 z-40"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 10 }}
