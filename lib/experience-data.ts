@@ -34,7 +34,7 @@ export const experiences: Experience[] = [
     periodShort: "2026 — Now",
     summary:
       "I built Desks, shared workspaces where a lead agent divides research among AI coworkers, tracks progress, and automatically messages you in Microsoft Teams, Slack, or Outlook when it needs a decision.",
-    impact: ["Multi-agent orchestration", "Long-term memory", "AI-generated apps"],
+    impact: ["Multi-agent orchestration", "Episodic memory", "Hybrid tool search", "Code sandboxes"],
     responsibilities: [
       "Built episodic memory so agents can recall past decisions and their outcomes across conversations. Each user’s history stays private to their account and firm.",
       "Mapped client aliases, relationships, and business rules into a versioned knowledge model so agents interpret questions using each firm’s own definitions.",
@@ -42,8 +42,8 @@ export const experiences: Experience[] = [
       "Built isolated Azure sandboxes where AI agents execute Python, access user files on demand, and persist generated artifacts to Azure Blob Storage using SHA-256 content hashing to sync only modified files.",
     ],
     skills: [
-      "Python", "LangGraph", "Temporal", "LangMem", "pgvector",
-      "BM25", "FAISS", "MCP", "Azure",
+      "LangGraph", "Temporal", "LangMem", "pgvector", "Entity Resolution",
+      "BM25", "FAISS", "Python", "Azure Container Apps", "Azure Blob Storage", "SHA-256",
     ],
   },
   {
