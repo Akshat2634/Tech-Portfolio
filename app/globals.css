@@ -82,7 +82,7 @@ body { -webkit-font-smoothing: antialiased; }
 @keyframes reading-progress { to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: no-preference) {
 @supports (animation-timeline: scroll()) {
-  .reading-progress { animation: reading-progress linear both; animation-timeline: scroll(); }
+  [data-motion="on"] .reading-progress { animation: reading-progress linear both; animation-timeline: scroll(); }
 }
 }
 [data-motion="off"] *, [data-motion="off"] *::before, [data-motion="off"] *::after { animation-play-state: paused !important; transition-duration: 0s !important; scroll-behavior: auto !important; }
@@ -224,9 +224,22 @@ html:has([data-motion="off"]) { scroll-behavior: auto; }
 @keyframes film-ghost-second { 0%,25% { opacity: 0; transform: translateX(100px); } 40%,55% { opacity: .07; transform: translateX(0); } 72%,100% { opacity: 0; transform: translateX(-100px); } }
 @keyframes film-ghost-third { 0%,60% { opacity: 0; transform: translateX(100px); } 80%,100% { opacity: .07; transform: translateX(0); } }
 @keyframes film-progress { to { transform: scaleX(1); } }
+@keyframes open-frame {
+  from { clip-path: inset(0 min(3.5vw, 56px) round 24px); }
+  to { clip-path: inset(0 round 0); }
+}
 @media (prefers-reduced-motion: no-preference) and (min-height: 601px) {
 @supports (animation-timeline: view()) {
-  [data-motion="on"] .system-film { height: 220svh; view-timeline-name: --system-film; view-timeline-axis: block; view-timeline-inset: 0; }
+  [data-motion="on"] .system-film {
+    height: 220svh;
+    view-timeline: --system-film block;
+    view-timeline-inset: 0;
+    /* Only frame the approach and departure. Keep the pinned chapters full width. */
+    animation: open-frame ease-out both, open-frame ease-out reverse forwards;
+    animation-duration: auto;
+    animation-timeline: view(block 0);
+    animation-range: entry 0% entry 85%, exit 15% exit 100%;
+  }
   [data-motion="on"] .film-sticky { position: sticky; top: 0; height: 100svh; padding: 112px 6vw 24px; display: grid; grid-template-rows: auto 1fr auto; }
   [data-motion="on"] .film-art { position: absolute; left: 40%; right: 0; top: 12%; bottom: 8%; height: auto; transform: scale(.82); }
   [data-motion="on"] .film-copy-track { display: grid; align-self: center; width: 38%; max-width: 440px; z-index: 1; }
@@ -453,9 +466,18 @@ main > section:not(#home, #systems, #about, #contact) { border-top: 1px solid hs
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
+    [data-motion="on"] .chapter-title {
+      animation: chapter-arrival ease-out both;
+      animation-timeline: view(block 0);
+      animation-range: entry 0% entry 32svh;
+    }
+    @keyframes chapter-arrival {
+      from { transform: translateY(20px); opacity: .68; }
+      to { transform: translateY(0); opacity: 1; }
+    }
     [data-motion="on"] :is(.bio ul, .career-card, .education-card, .signal-envelope, .footer-name-first) {
       animation-name: settle;
-      animation-timing-function: linear;
+      animation-timing-function: ease-out;
       animation-fill-mode: both;
       animation-range: entry 0% cover 46%;
     }

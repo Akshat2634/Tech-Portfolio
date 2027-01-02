@@ -1,7 +1,9 @@
 "use client"
 
-import { createContext, useContext, useEffect, useState } from "react"
-import { MotionConfig, useReducedMotion } from "motion/react"
+import { createContext, useContext, useEffect, useRef, useState } from "react"
+import { MotionConfig } from "motion/react"
+import Lenis from "lenis"
+import "lenis/dist/lenis.css"
 import { Pause, Play } from "lucide-react"
 
 const MotionContext = createContext({
@@ -12,16 +14,45 @@ const MotionContext = createContext({
 })
 
 export function MotionPreferences({ children }: { children: React.ReactNode }) {
-  const reduced = useReducedMotion()
+  const surface = useRef<HTMLDivElement>(null)
+  const [systemReduced, setSystemReduced] = useState(false)
   const [paused, setPaused] = useState(false)
   const [ready, setReady] = useState(false)
   // Match the server on the first client render, then apply browser preferences.
-  const enabled = !paused && (!ready || !reduced)
-  const systemReduced = ready && !!reduced
+  const enabled = !paused && !systemReduced
   useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const sync = () => setSystemReduced(preference.matches)
+    sync()
+    preference.addEventListener("change", sync)
     setPaused(localStorage.getItem("portfolio-motion") === "paused")
     setReady(true)
+    return () => preference.removeEventListener("change", sync)
   }, [])
+
+  useEffect(() => {
+    if (!ready || !enabled || !surface.current) return
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return
+
+    // The résumé is portaled outside this surface. Keep its scrolling native.
+    const scroll = new Lenis({
+      eventsTarget: surface.current,
+      autoRaf: true,
+      lerp: 0.24,
+      prevent: node => node.matches("textarea, nav.expanded"),
+    })
+    // Give anchors, chapter controls and keyboard navigation immediate priority.
+    const interrupt = () => scroll.reset()
+    window.addEventListener("pointerdown", interrupt, true)
+    window.addEventListener("keydown", interrupt, true)
+    window.addEventListener("popstate", interrupt)
+    return () => {
+      window.removeEventListener("pointerdown", interrupt, true)
+      window.removeEventListener("keydown", interrupt, true)
+      window.removeEventListener("popstate", interrupt)
+      scroll.destroy()
+    }
+  }, [ready, enabled])
   function toggle() {
     setPaused((previous) => {
       localStorage.setItem("portfolio-motion", previous ? "playing" : "paused")
@@ -31,7 +62,7 @@ export function MotionPreferences({ children }: { children: React.ReactNode }) {
   return (
     <MotionContext.Provider value={{ enabled, ready, systemReduced, toggle }}>
       <MotionConfig reducedMotion={enabled ? "user" : "always"}>
-        <div data-motion={enabled ? "on" : "off"}>{children}</div>
+        <div ref={surface} data-motion={enabled ? "on" : "off"}>{children}</div>
       </MotionConfig>
     </MotionContext.Provider>
   )
