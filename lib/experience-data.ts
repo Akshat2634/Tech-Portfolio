@@ -33,14 +33,13 @@ export const experiences: Experience[] = [
     period: "July 2026 — Present",
     periodShort: "2026 — Now",
     summary:
-      "Intapp helps law firms and financial services teams manage client relationships and deals. I build the workflows that coordinate AI coworkers on each Desk.",
+      "I build the workflows that let each Desk assign tasks to AI coworkers and keep people updated through Microsoft Teams, Slack, and Outlook.",
     impact: ["Multi-agent orchestration", "Long-term memory", "Human approvals"],
     responsibilities: [
       "Used Temporal to check task dependencies, skip LLM calls on unchanged projects, and discard stale decisions after edits.",
       "Coordinated up to five specialist agents in parallel and reused their completed results when replaying a workflow.",
       "Combined pgvector search with recency ranking so agents recall past decisions within each user’s account and firm.",
       "Parallelized MCP tool discovery, helping cut median time to first response in development from 64–91 seconds to about 7 seconds.",
-      "Integrated Microsoft Teams and email for task updates, review requests, and replies.",
     ],
     skills: [
       "LangGraph", "LangMem", "pgvector", "Temporal", "Redis Streams",

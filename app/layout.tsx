@@ -14,7 +14,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next"
 const siteUrl = "https://akshat-sahu.vercel.app"
 
 const description =
-  "AI engineer at Intapp building Desks, shared workspaces where autonomous AI coworkers help lawyers and dealmakers research clients and draft reports. Previously founding AI engineer at FuturePath AI."
+  "AI engineer at Intapp building Desks, shared workspaces where private equity firms and law firms delegate research and reporting to autonomous AI coworkers. Previously founding AI engineer at FuturePath AI."
 
 export const metadata: Metadata = {
   title: "Akshat Sahu | AI Engineer at Intapp",
