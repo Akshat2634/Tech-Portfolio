@@ -33,17 +33,17 @@ export const experiences: Experience[] = [
     period: "July 2026 — Present",
     periodShort: "2026 — Now",
     summary:
-      "I build the workflows that let each Desk assign tasks to AI coworkers and keep people updated through Microsoft Teams, Slack, and Outlook.",
-    impact: ["Multi-agent orchestration", "Long-term memory", "Human approvals"],
+      "I built Desks so teams can assign research to AI coworkers. When a coworker needs a decision or has a draft ready, it automatically messages you in Microsoft Teams, Slack, or Outlook.",
+    impact: ["Autonomous agents", "24-hour approval window", "Long-term memory"],
     responsibilities: [
-      "Used Temporal to check task dependencies, skip LLM calls on unchanged projects, and discard stale decisions after edits.",
-      "Coordinated up to five specialist agents in parallel and reused their completed results when replaying a workflow.",
-      "Combined pgvector search with recency ranking so agents recall past decisions within each user’s account and firm.",
-      "Parallelized MCP tool discovery, helping cut median time to first response in development from 64–91 seconds to about 7 seconds.",
+      "Connected @mentions to Temporal so an analyst can tag an AI coworker on a task and get a draft client brief based on the attached files.",
+      "Triggered reports from CRM updates via Kafka. A unique database key prevents duplicate events from generating a second report.",
+      "Built private approval cards for AI actions. Users can edit a proposed time entry and approve it without authorizing other pending actions.",
+      "Kept agents working after users closed the tab. On reconnect, the browser reads only the updates it missed from Redis Streams.",
     ],
     skills: [
-      "LangGraph", "LangMem", "pgvector", "Temporal", "Redis Streams",
-      "MCP", "FAISS", "BM25", "LiteLLM", "Azure",
+      "Python", "LangGraph", "Temporal", "Redis Streams", "PostgreSQL",
+      "Kafka", "pgvector", "Microsoft Graph", "Azure",
     ],
   },
   {
