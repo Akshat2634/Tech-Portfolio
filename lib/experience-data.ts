@@ -33,17 +33,14 @@ export const experiences: Experience[] = [
     period: "July 2026 — Present",
     periodShort: "2026 — Now",
     summary:
-      "I helped build Desks at Intapp. Each Desk has a coordinating agent that assigns work to AI coworkers, tracks dependencies, and brings decisions back to the team.",
-    impact: ["Autonomous AI coworkers", "Human approvals", "Episodic memory"],
+      "Intapp helps law firms and financial services teams manage client relationships and deals. I build the workflows that coordinate AI coworkers on each Desk.",
+    impact: ["Multi-agent orchestration", "Long-term memory", "Human approvals"],
     responsibilities: [
-      "Built Temporal workflows that check task dependencies and skip LLM calls when no project has changed. If someone edits a project while the model is deciding, the workflow discards the outdated decision.",
-      "Built autonomous AI coworkers that respond to task assignments and @mentions. A run can pause for up to 24 hours for approval, then resume with permission to execute only the tool call the reviewer saw.",
-      "Built long-term user memory with Temporal and pgvector. Retrieval ranks past decisions by relevance and recency within each user’s account and firm. Background jobs check recent deletions before saving a memory again.",
-      "Developed a versioned ontology for each firm. Hybrid search maps names and aliases to business entities so agents can apply the right relationships, metrics, and business rules.",
-      "Built an orchestrator that can run up to five specialist agents in parallel. They share files but keep separate conversation histories. Replaying the parent run reuses completed results.",
-      "Combined BM25 and FAISS rankings with reciprocal rank fusion. Agents can search hundreds of permitted tools without loading every definition into the prompt.",
-      "Made agent runs resumable with Redis Streams and PostgreSQL checkpoints. Users can switch devices and pick up a live task without losing progress or starting over.",
-      "Parallelized tool discovery across MCP servers with asyncio. This contributed to a drop in median time to first response in development from 64–91 seconds to about 7 seconds.",
+      "Used Temporal to check task dependencies, skip LLM calls on unchanged projects, and discard stale decisions after edits.",
+      "Coordinated up to five specialist agents in parallel and reused their completed results when replaying a workflow.",
+      "Combined pgvector search with recency ranking so agents recall past decisions within each user’s account and firm.",
+      "Parallelized MCP tool discovery, helping cut median time to first response in development from 64–91 seconds to about 7 seconds.",
+      "Integrated Microsoft Teams and email for task updates, review requests, and replies.",
     ],
     skills: [
       "LangGraph", "LangMem", "pgvector", "Temporal", "Redis Streams",
@@ -59,13 +56,13 @@ export const experiences: Experience[] = [
     period: "January 2024 — July 2026",
     periodShort: "2024 — 2026",
     summary:
-      "Built agents that searched internal documents and handled IT and operations tickets for Fortune 500 pharma and finance teams.",
+      "Built AI agents that handled 100+ IT and operations tickets a day for Fortune 500 pharma and finance teams.",
     impact: ["100+ tickets/day", "80+ integrations", "10K+ documents"],
     responsibilities: [
-      "Built multimodal RAG over 10,000+ documents. Reciprocal rank fusion merged vector and keyword matches from pgvector and BM25, then a cross-encoder reranked the passages.",
-      "Connected agents to ServiceNow, Splunk, Kubernetes, and SAP through MCP. The integration layer selected tools per request and used credentials scoped to each client.",
-      "Defined specialist agents in configuration files and used LangGraph and DeepAgents to delegate work. The planner kept context on disk between steps.",
-      "Compared GPT, Claude, and Gemini on 200+ test cases per client. Our evaluation pipeline scored tool use, task completion, and whether the source documents supported each answer.",
+      "Built search across 10,000+ documents using pgvector and BM25, then reranked passages with a cross-encoder.",
+      "Connected agents to ServiceNow, Splunk, Kubernetes, and SAP via MCP with client-specific credentials.",
+      "Orchestrated specialists with LangGraph and DeepAgents, saving the planner’s context to disk between steps.",
+      "Benchmarked GPT, Claude, and Gemini on 200+ cases per client, scoring tool use, task completion, and evidence for each answer.",
     ],
     skills: [
       "Hybrid Search", "pgvector", "BM25", "Cross-Encoder Reranking", "MCP",

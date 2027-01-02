@@ -105,18 +105,17 @@ export default function About() {
         <h2 className="chapter-title">About me</h2>
         <div className="bio">
           <p>
-            At Intapp, I build the systems behind Desks. Imagine an analyst
-            assigns a client report to an AI coworker and closes the tab.
-            The coworker can read the attached files, remember how the analyst
-            likes reports formatted, and draft one for review. If a step needs
-            approval, it saves its progress and waits. The analyst can come
-            back hours later and approve that one action.
+            I work on what happens after you assign a task and close the tab.
+            At Intapp, an AI coworker can recall how you like a client brief
+            formatted and delegate the research to specialists. I built the
+            approval flow that lets it pause for up to 24 hours, then resume
+            with permission for only the action you reviewed.
           </p>
           <p className="mt-5">
-            As the founding AI engineer at FuturePath AI, I built search and evaluation
-            systems for agents that handled 100+ tickets a day in pharma and finance.
-            Our tests checked which sources supported each answer, which tools the
-            agent called, and whether it finished the task.
+            As the founding AI engineer at FuturePath AI, I built agents that
+            handled 100+ tickets a day. My tests checked whether
+            each agent chose the right tools, backed its answers with evidence,
+            and finished the job.
           </p>
           <ul>
             {whatIDo.map(({ icon: Icon, label }) => (

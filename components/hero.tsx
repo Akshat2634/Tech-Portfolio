@@ -60,7 +60,7 @@ export default function Hero() {
           <p className="role">AI Engineer at <a href="#experience">Intapp</a></p>
           <p className="intro-text">
             I build Desks, shared workspaces where autonomous AI coworkers
-            take on assignments and bring the results back for review.
+            research clients and draft reports for lawyers and dealmakers.
           </p>
           <div className="hero-actions">
             <a className="action" href="#experience">
