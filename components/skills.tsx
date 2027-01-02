@@ -12,7 +12,6 @@ const skillCategories = [
   {
     name: "Languages",
     icon: Code,
-    color: "from-primary/15 to-primary/5",
     iconColor: "text-primary bg-primary/10",
     skills: [
       { name: "Python",     core: true },
@@ -27,16 +26,21 @@ const skillCategories = [
   {
     name: "AI & ML",
     icon: BrainCircuit,
-    color: "from-accent/15 to-accent/5",
     iconColor: "text-accent bg-accent/10",
     skills: [
       { name: "RAG",                       core: true },
       { name: "Hybrid Search",             core: true },
+      { name: "FAISS",                     core: true },
       { name: "Cross-Encoder Reranking",   core: true },
-      { name: "AI Agents",                 core: true },
+      { name: "Agent Memory",              core: true },
+      { name: "Context Engineering",        core: true },
+      { name: "Entity Resolution",          core: false },
       { name: "Multi-Agent Orchestration", core: true },
+      { name: "Dynamic Tool Selection",     core: false },
+      { name: "Human-in-the-Loop Approval", core: false },
       { name: "MCP",                       core: true },
       { name: "LLM Evaluation",            core: true },
+      { name: "Retrieval Evaluation",       core: false },
       { name: "Guardrails",                core: false },
       { name: "Prompt Engineering",        core: false },
       { name: "NLP",                       core: false },
@@ -45,10 +49,11 @@ const skillCategories = [
   {
     name: "AI Frameworks",
     icon: LayoutGrid,
-    color: "from-accent/15 to-primary/10",
     iconColor: "text-accent bg-accent/10",
     skills: [
-      { name: "LangGraph",               core: true },
+      { name: "LangGraph",              core: true },
+      { name: "LangMem",                core: true },
+      { name: "LiteLLM",                core: true },
       { name: "DeepAgents",              core: true },
       { name: "LangChain",               core: true },
       { name: "DeepEval",                core: true },
@@ -61,10 +66,12 @@ const skillCategories = [
   {
     name: "Backend & Frontend",
     icon: Server,
-    color: "from-primary/15 via-accent/10 to-primary/5",
     iconColor: "text-primary bg-primary/10",
     skills: [
       { name: "FastAPI",     core: true },
+      { name: "Temporal",     core: true },
+      { name: "Microsoft Graph", core: true },
+      { name: "OAuth 2.0",    core: false },
       { name: "Next.js",     core: true },
       { name: "React",       core: true },
       { name: "Node.js",     core: false },
@@ -76,7 +83,6 @@ const skillCategories = [
   {
     name: "LLMs",
     icon: MessageSquare,
-    color: "from-primary/15 via-accent/10 to-primary/5",
     iconColor: "text-primary bg-primary/10",
     skills: [
       { name: "OpenAI GPT",         core: true },
@@ -88,12 +94,12 @@ const skillCategories = [
   {
     name: "Databases",
     icon: Database,
-    color: "from-primary/10 to-accent/15",
     iconColor: "text-primary bg-primary/10",
     skills: [
       { name: "PostgreSQL",    core: true },
       { name: "pgvector",      core: true },
       { name: "Redis",         core: true },
+      { name: "Redis Streams", core: true },
       { name: "Elasticsearch", core: true },
       { name: "Qdrant",        core: false },
       { name: "LanceDB",       core: false },
@@ -105,11 +111,12 @@ const skillCategories = [
   {
     name: "Cloud & DevOps",
     icon: Cloud,
-    color: "from-accent/10 to-primary/15",
     iconColor: "text-accent bg-accent/10",
     skills: [
       { name: "AWS",            core: true },
       { name: "Azure",          core: true },
+      { name: "Azure DevOps",  core: false },
+      { name: "Argo CD",       core: false },
       { name: "Docker",         core: true },
       { name: "GitHub Actions", core: true },
       { name: "Git",            core: false },
@@ -123,13 +130,13 @@ export default function Skills() {
   const active = skillCategories[activeCategory]
 
   return (
-    <section id="skills" className="py-24">
+    <section id="skills" className="py-20">
       <div className="container mx-auto max-w-5xl px-4 md:px-8">
-        <SectionHeading title="Skills & Expertise" subtitle="Technologies I work with" />
+        <SectionHeading title="Skills" />
 
         {/* Tab navigation */}
         <motion.div
-          className="flex flex-wrap gap-2 mb-8 justify-center"
+          className="flex flex-wrap gap-2.5 mb-8"
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
@@ -146,8 +153,8 @@ export default function Skills() {
                 onClick={() => setActiveCategory(idx)}
                 className={`relative isolate min-h-11 flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background
                   ${isActive
-                    ? "text-foreground"
-                    : "glass-thin text-muted-foreground hover:text-foreground"
+                    ? "text-background"
+                    : "panel text-muted-foreground hover:text-foreground"
                   }`}
               >
                 {isActive && <motion.span className="skill-active-pill" layoutId={enabled ? "skill-active-pill" : undefined} transition={{ type: "spring", stiffness: 350, damping: 32 }} aria-hidden="true" />}
@@ -166,12 +173,8 @@ export default function Skills() {
           initial={enabled ? { opacity: 0, y: 10 } : false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: enabled ? 0.25 : 0, ease }}
-          className="skills-panel glass relative p-6 md:p-8 rounded-2xl"
+          className="skills-panel panel relative p-6 md:p-8 rounded-2xl"
         >
-          {/* Per-category tint overlay (frost + tint coexist) */}
-          <div
-            className={`absolute inset-0 -z-10 rounded-2xl bg-gradient-to-br ${active.color} opacity-40 pointer-events-none`}
-          />
 
           <motion.div
             key={`skills-content-${active.name}`}
@@ -193,7 +196,7 @@ export default function Skills() {
               </div>
             </div>
 
-            <p className="skill-panel-intro">A layer of the stack I build with. Core tools are marked below.</p>
+            <p className="skill-panel-intro">I use the tools marked “core” most often.</p>
             {/* Skills — two-tier visual */}
             <div className="flex flex-wrap gap-2">
               {active.skills.map((skill, index) => (
@@ -202,15 +205,15 @@ export default function Skills() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: .25, delay: enabled ? index * .025 : 0 }}
                   key={skill.name}
-                  className={`px-3 py-1.5 rounded-xl text-[13px] font-medium transition-all duration-200
+                  className={`px-3 py-1.5 rounded-sm text-[15px] font-medium transition-all duration-200
                     ${skill.core
                       ? "bg-primary/15 text-primary border border-primary/25 font-semibold"
-                      : "glass-thin text-foreground/80"
+                      : "panel text-foreground/80"
                     }`}
                 >
                   {skill.name}
                   {skill.core && (
-                    <span className="ml-1.5 text-[9px] font-mono text-primary/70 uppercase tracking-wider">
+                    <span className="ml-1.5 text-[11px] font-mono text-primary uppercase tracking-wider">
                       core
                     </span>
                   )}
@@ -220,7 +223,6 @@ export default function Skills() {
           </motion.div>
           <StackConstellation
             key={`skills-map-${active.name}`}
-            name={active.name}
             skills={active.skills.map(skill => skill.name)}
             icon={active.icon}
           />

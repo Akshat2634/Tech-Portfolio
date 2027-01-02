@@ -1,7 +1,6 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Button } from "@/components/ui/button"
 import { ArrowUp } from "lucide-react"
 import { motion, AnimatePresence } from "motion/react"
 
@@ -10,36 +9,27 @@ export function ScrollToTop() {
 
   useEffect(() => {
     const toggleVisibility = () => {
-      setIsVisible(window.scrollY > 500)
+      setIsVisible(window.scrollY > window.innerHeight)
     }
 
+    toggleVisibility()
     window.addEventListener("scroll", toggleVisibility, { passive: true })
     return () => window.removeEventListener("scroll", toggleVisibility)
   }, [])
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" })
-  }
 
   return (
     <AnimatePresence>
       {isVisible && (
         <motion.div
-          className="fixed bottom-6 right-6 z-50"
+          className="return-link fixed bottom-4 right-3 sm:right-6 sm:bottom-6 z-40"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 10 }}
           transition={{ duration: 0.2 }}
         >
-          <Button
-            onClick={scrollToTop}
-            size="icon"
-            variant="glass"
-            className="h-9 w-9 rounded-full"
-            aria-label="Scroll to top"
-          >
+          <a href="#home" className="back-top" aria-label="Scroll to top">
             <ArrowUp className="h-4 w-4" />
-          </Button>
+          </a>
         </motion.div>
       )}
     </AnimatePresence>

@@ -16,25 +16,25 @@ import { MotionToggle, usePortfolioMotion } from "./motion-preferences"
 
 const chapters = [
   {
-    label: "WORKFLOW",
-    title: "I start with the workflow.",
+    label: "MEMORY",
+    title: "Your usual format.",
     description:
-      "I map the goal, the tools, and the decisions an autonomous agent needs to make.",
-    stack: "Goal-driven planning · Context + memory · Persistent state",
+      "Assign a client report to an AI coworker on a Desk. It can recall how you asked it to format the last one.",
+    stack: "Episodic memory · pgvector · Temporal",
+  },
+  {
+    label: "CONTEXT",
+    title: "Your firm’s definitions.",
+    description:
+      "Who counts as an active client? The agent looks up your firm’s definition and applies it to the report.",
+    stack: "Entity resolution · Hybrid search · Ontologies",
   },
   {
     label: "AGENTS",
-    title: "I give each agent a role.",
+    title: "A team of specialists.",
     description:
-      "I use LangGraph and DeepAgents to coordinate specialist agents with shared state.",
-    stack: "LangGraph · DeepAgents · Multi-agent orchestration",
-  },
-  {
-    label: "EVALUATION",
-    title: "I check the outcomes.",
-    description:
-      "I connect tools through MCP and use evaluations to check whether the system actually works.",
-    stack: "MCP integrations · DeepEval · Langfuse",
+      "One agent can research the client while another reads the files. The lead agent combines their findings into a report.",
+    stack: "Parallel execution · Context isolation",
   },
 ]
 
@@ -46,33 +46,33 @@ function SystemSculpture() {
       <div className="film-engine">
         <div className="film-plane plane-action">
           <div className="plane-chrome">
-            <span>03 / EVALUATION</span>
+            <span>03 / AGENTS</span>
             <Braces size={18} />
           </div>
           <div className="plane-tool-row">
             <span>
               <Braces size={26} />
-              Tools
+              Research
             </span>
             <i />
             <span>
               <Check size={26} />
-              Evals
+              Read files
             </span>
           </div>
           <div className="plane-result">
             <Check size={13} />
-            <span>Tools that turn plans into action</span>
+            <span>Combine specialist findings</span>
           </div>
           <div className="plane-result">
             <Check size={13} />
-            <span>Check results. Keep work moving.</span>
+            <span>Return one client report</span>
           </div>
-          <div className="plane-edge">ACT / EVALUATE / COMPLETE</div>
+          <div className="plane-edge">DELEGATE / GATHER / COMBINE</div>
         </div>
         <div className="film-plane plane-agents">
           <div className="plane-chrome">
-            <span>02 / AGENTS</span>
+            <span>02 / CONTEXT</span>
             <Network size={18} />
           </div>
           <svg className="plane-circuit" viewBox="0 0 340 340" fill="none">
@@ -84,24 +84,24 @@ function SystemSculpture() {
           </svg>
           <div className="film-chip">
             <Network size={46} strokeWidth={1} />
-            <strong>AGENT SYSTEM</strong>
-            <span>PLAN · REASON · ACT</span>
+            <strong>FIRM KNOWLEDGE</strong>
+            <span>MATCH · LINK · GROUND</span>
           </div>
-          <span className="agent-coordinate agent-planner">PLANNER</span>
-          <span className="agent-coordinate agent-research">RESEARCH</span>
-          <span className="agent-coordinate agent-execute">EXECUTOR</span>
-          <div className="plane-edge">SPECIALIST AGENTS / SHARED GOAL</div>
+          <span className="agent-coordinate agent-planner">ENTITY</span>
+          <span className="agent-coordinate agent-research">RULES</span>
+          <span className="agent-coordinate agent-execute">METRIC</span>
+          <div className="plane-edge">ENTITIES AND BUSINESS RULES</div>
         </div>
         <div className="film-plane plane-knowledge">
           <div className="plane-chrome">
-            <span>01 / WORKFLOW</span>
+            <span>01 / MEMORY</span>
             <Target size={18} />
           </div>
           <div className="plane-documents">
             {[
-              { icon: Target, label: "GOAL" },
-              { icon: BrainCircuit, label: "PLAN" },
-              { icon: Zap, label: "ACT" },
+              { icon: Target, label: "RECALL" },
+              { icon: BrainCircuit, label: "RANK" },
+              { icon: Zap, label: "SELECT" },
             ].map(({ icon: Icon, label }, index) => (
               <div key={index} className={`plane-document document-${index}`}>
                 <Icon size={25} strokeWidth={1.2} />
@@ -113,27 +113,27 @@ function SystemSculpture() {
           </div>
           <div className="plane-context">
             <span />
-            <strong>A GOAL. A PLAN. A NEXT STEP.</strong>
+            <strong>RELEVANT PAST WORK</strong>
           </div>
-          <div className="plane-edge">UNDERSTAND / PLAN / DELEGATE</div>
+          <div className="plane-edge">RECALL / RANK / SELECT</div>
         </div>
         <div className="film-spine" />
       </div>
       <div className="film-fragment fragment-one">
         <Target size={17} />
-        <span>A clear goal</span>
+        <span>User preferences</span>
       </div>
       <div className="film-fragment fragment-two">
         <Users size={17} />
-        <span>Specialist agents</span>
+        <span>Past decisions</span>
       </div>
       <div className="film-fragment fragment-three">
         <Braces size={17} />
-        <span>Connected tools</span>
+        <span>Specialist agents</span>
       </div>
       <div className="film-fragment fragment-four">
         <Check size={17} />
-        <span>Work carried forward</span>
+        <span>Client report</span>
       </div>
     </div>
   )
@@ -162,7 +162,7 @@ export default function SystemStory() {
     const start = element.getBoundingClientRect().top + window.scrollY
     const distance = element.offsetHeight - window.innerHeight
     window.scrollTo({
-      top: start + distance * [0.08, 0.48, 0.87][index],
+      top: start + distance * ((index + 0.5) / chapters.length),
       behavior: "smooth",
     })
   }
@@ -175,17 +175,17 @@ export default function SystemStory() {
       aria-labelledby="systems-heading"
     >
       <h2 id="systems-heading" className="sr-only">
-        How I build autonomous agents
+        How agents update a client report
       </h2>
       <div className="film-sticky">
         <div className="film-topline">
-          <span>HOW I APPROACH AGENT SYSTEMS</span>
+          <span>UPDATING A CLIENT REPORT</span>
           <MotionToggle />
         </div>
         <div className="film-ghost" aria-hidden="true">
-          <span>PLAN</span>
+          <span>RECALL</span>
+          <span>LINK</span>
           <span>BUILD</span>
-          <span>CHECK</span>
         </div>
         <SystemSculpture />
         <div className="film-copy-track">
@@ -208,7 +208,7 @@ export default function SystemStory() {
           ))}
         </div>
         <div className="film-bottomline">
-          <nav className="film-chapters" aria-label="My engineering approach">
+          <nav className="film-chapters" aria-label="How agents update a client report">
             {chapters.map((chapter, index) => (
               <button
                 key={chapter.label}
@@ -222,7 +222,7 @@ export default function SystemStory() {
             ))}
           </nav>
           <span className="film-scroll-hint">
-            <ArrowDown size={13} /> A LOOK AT MY PROCESS
+            <ArrowDown size={13} /> SCROLL TO EXPLORE
           </span>
           <a href="#contact">
             Let’s connect <ArrowUpRight size={15} />

@@ -1,16 +1,43 @@
 import { test, expect } from "@playwright/test"
 
 const scenes = [
-  [".portrait-composition", ".token-build"],
-  [".career-flight", ".career-courier"],
+  [".intro", ".prints"],
+  [".intro", ".print[aria-hidden]"],
+  [".bio", "ul"],
+  ["#experience", ".chapter-title"],
   [".experience-entry", ".career-card"],
-  [".learning-scene", ".learning-book"],
   [".education-entry", ".education-card"],
+  ["#skills", ".stack-orbit"],
   [".contact-signal", ".signal-envelope"],
   [".portfolio-footer", ".footer-name-first"],
 ] as const
 
-test("every lower section has a graphic that scrubs with document scrolling", async ({
+test("wheel easing yields to history navigation and live motion preferences", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" })
+  await page.goto("/")
+  const root = page.locator("html")
+  await expect(root).toHaveClass(/\blenis\b/)
+  await page.getByRole("link", { name: "My experience" }).click()
+  await expect(page.locator("#experience .chapter-title")).toBeInViewport()
+  await page.mouse.move(500, 420)
+  await page.mouse.wheel(0, 520)
+  await page.waitForFunction(() => document.documentElement.classList.contains("lenis-smooth"))
+  await page.goBack()
+  await expect(root).not.toHaveClass(/lenis-smooth/)
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
+
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await expect(root).not.toHaveClass(/\blenis\b/)
+  await expect(page.locator(".motion-toggle")).toBeDisabled()
+  await page.emulateMedia({ reducedMotion: "no-preference" })
+  await expect(root).toHaveClass(/\blenis\b/)
+  await page.getByRole("button", { name: "Pause animations" }).click()
+  await expect(root).not.toHaveClass(/\blenis\b/)
+  await expect(page.locator("#systems")).toHaveCSS("clip-path", "none")
+  await expect(page.locator(".reading-progress")).toHaveCSS("animation-name", "none")
+})
+
+test("the cover and chapter transitions follow document scrolling", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 960 })
@@ -39,12 +66,13 @@ test("every lower section has a graphic that scrubs with document scrolling", as
       )
     }
     const initial = await pose()
-    await place(700)
+    const enteringTop = source === ".intro" ? -150 : 820
+    await place(enteringTop)
     await expect
       .poll(pose, { message: `${source} must move into view` })
       .not.toBe(initial)
     const entering = await pose()
-    await place(350)
+    await place(source === ".intro" ? -320 : 350)
     await expect
       .poll(pose, {
         message: `${source} must continue moving as the page scrolls`,

@@ -3,16 +3,14 @@
 import { useState } from "react"
 import { motion, AnimatePresence } from "motion/react"
 import SectionHeading from "./section-heading"
-import { CareerFlight } from "./journey-scenes"
 import { usePortfolioMotion } from "./motion-preferences"
 import { CompanyLogo } from "./company-logo"
 import { Calendar, MapPin, ChevronRight, ChevronDown } from "lucide-react"
 import { experiences, coreSkills } from "@/lib/experience-data"
-import { ease, useGlassReveal } from "@/lib/animations"
+import { ease } from "@/lib/animations"
 import { cn } from "@/lib/utils"
 
 export default function Experience() {
-  const reveal = useGlassReveal()
   const { enabled } = usePortfolioMotion()
   // The current role (index 0) starts open; the rest collapse for a scannable list.
   const [openSet, setOpenSet] = useState<Set<number>>(() => new Set([0]))
@@ -32,10 +30,9 @@ export default function Experience() {
       }
 
   return (
-    <section id="experience" className="py-24">
+    <section id="experience" className="py-20">
       <div className="container mx-auto max-w-5xl px-4 md:px-8">
-        <SectionHeading title="Work Experience" subtitle="Professional journey" />
-        <CareerFlight />
+        <SectionHeading title="Work Experience" />
 
         <div className="space-y-0 max-w-3xl mx-auto">
           {experiences.map((exp, index) => {
@@ -48,12 +45,8 @@ export default function Experience() {
             const hasHighlights = exp.responsibilities.length > 0
 
             return (
-              <motion.div
+              <div
                 key={exp.slug}
-                variants={reveal}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-60px" }}
                 className="experience-entry grid grid-cols-1 md:grid-cols-[auto_1fr] gap-0 md:gap-6"
               >
                 {/* Left rail: dot + connecting line */}
@@ -69,8 +62,7 @@ export default function Experience() {
                   )}
                 </div>
 
-                {/* Card — light chrome: thin glass, no accent bar */}
-                <div className="career-card mb-5 glass-thin rounded-2xl overflow-hidden transition-all duration-300 group hover:ring-1 hover:ring-primary/20">
+                <div className="career-card mb-6 panel rounded-2xl overflow-hidden transition-all duration-300 group hover:ring-1 hover:ring-primary/20">
                   {/* Summary — the always-visible, clickable trigger */}
                   <button
                     type="button"
@@ -112,7 +104,7 @@ export default function Experience() {
                         </div>
 
                         {/* One-line summary */}
-                        <p className="mt-3 text-[14px] text-muted-foreground leading-relaxed">
+                        <p className="mt-3 text-base text-muted-foreground leading-relaxed">
                           {exp.summary}
                         </p>
 
@@ -121,7 +113,7 @@ export default function Experience() {
                           {exp.impact.map((stat) => (
                             <span
                               key={stat}
-                              className="px-2 py-0.5 rounded-md bg-accent/10 text-accent text-[11px] font-mono font-medium border border-accent/15"
+                              className="px-2 py-0.5 rounded-md bg-accent/10 text-accent text-xs font-mono font-medium border border-accent/15"
                             >
                               {stat}
                             </span>
@@ -170,7 +162,7 @@ export default function Experience() {
                                 {exp.responsibilities.map((resp, idx) => (
                                   <li
                                     key={idx}
-                                    className="flex gap-3 text-[14px] text-muted-foreground leading-relaxed group/item"
+                                    className="flex gap-3 text-base text-muted-foreground leading-relaxed group/item"
                                   >
                                     <ChevronRight className="h-3.5 w-3.5 text-primary/50 mt-0.5 shrink-0 group-hover/item:text-primary transition-colors duration-200" />
                                     <span>{resp}</span>
@@ -185,10 +177,10 @@ export default function Experience() {
                                 <span
                                   key={skill}
                                   className={cn(
-                                    "px-2.5 py-1 rounded-md text-[11px] font-mono font-medium tracking-wide uppercase cursor-default transition-colors",
+                                    "px-2.5 py-1 rounded-md text-xs font-mono font-medium tracking-wide uppercase cursor-default transition-colors",
                                     coreSkills.has(skill)
                                       ? "bg-primary/10 text-primary border border-primary/20"
-                                      : "glass-thin text-foreground/80 hover:bg-primary/10 hover:text-primary",
+                                      : "panel text-foreground/80 hover:bg-primary/10 hover:text-primary",
                                   )}
                                 >
                                   {skill}
@@ -201,7 +193,7 @@ export default function Experience() {
                     )}
                   </AnimatePresence>
                 </div>
-              </motion.div>
+              </div>
             )
           })}
         </div>

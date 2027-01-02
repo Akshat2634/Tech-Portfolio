@@ -1,43 +1,43 @@
 import type React from "react"
+import "@fontsource-variable/dm-sans"
+import "@fontsource-variable/newsreader"
+import "@fontsource/la-belle-aurore/latin.css"
 import "@/app/globals.css"
+import "@/app/intro.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { ResumeModalProvider } from "@/components/resume-modal-provider"
-import AmbientField from "@/components/ambient-field"
 import { MotionPreferences } from "@/components/motion-preferences"
-import { Inter, JetBrains_Mono } from "next/font/google"
 import type { Metadata } from "next"
 import { Analytics } from "@vercel/analytics/react"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-})
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-})
-
 const siteUrl = "https://akshat-sahu.vercel.app"
 
+const description =
+  "AI engineer at Intapp building Desks, shared workspaces where private equity firms and law firms delegate research and reporting to autonomous AI coworkers. Previously founding AI engineer at FuturePath AI."
+
 export const metadata: Metadata = {
-  title: "Akshat Sahu | Software Engineer",
-  description:
-    "Software Engineer passionate about building and startups. Specializing in production-grade AI agent systems, multi-agent orchestration, and RAG pipelines.",
+  title: "Akshat Sahu | AI Engineer at Intapp",
+  description,
   keywords: [
     "Akshat Sahu",
     "Software Engineer",
     "AI Engineer",
-    "Full Stack Developer",
+    "Intapp",
+    "FuturePath AI",
     "AI Agents",
     "RAG",
-    "LangChain",
+    "Model Context Protocol",
+    "Durable execution",
+    "Hybrid retrieval",
+    "Agent evaluation",
+    "Temporal",
     "LangGraph",
-    "Python",
-    "Next.js",
+    "Redis Streams",
+    "Long-term agent memory",
+    "Multi-agent orchestration",
+    "Entity resolution",
+    "pgvector",
   ],
   authors: [{ name: "Akshat Sahu" }],
   creator: "Akshat Sahu",
@@ -46,16 +46,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    title: "Akshat Sahu | Software Engineer",
-    description:
-      "Software Engineer passionate about building and startups. Specializing in AI agent systems, multi-agent orchestration, and RAG pipelines.",
+    title: "Akshat Sahu | AI Engineer at Intapp",
+    description,
     siteName: "Akshat Sahu",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Akshat Sahu | Software Engineer",
-    description:
-      "Software Engineer passionate about building and startups. Specializing in AI agent systems and RAG pipelines.",
+    title: "Akshat Sahu | AI Engineer at Intapp",
+    description,
   },
   icons: {
     icon: "/favicon.svg",
@@ -72,10 +70,9 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head />
-      <body className={`${inter.variable} ${jetbrainsMono.variable} font-sans`}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+      <body className="font-sans">
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
           <MotionPreferences>
-            <AmbientField />
             <ResumeModalProvider>
               {children}
               <Analytics />

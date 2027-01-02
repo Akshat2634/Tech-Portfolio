@@ -20,7 +20,7 @@ export type Experience = {
 export const coreSkills = new Set([
   "RAG", "Hybrid Search", "Cross-Encoder Reranking", "LangGraph", "DeepAgents",
   "MCP", "DeepEval", "RAGAS", "Langfuse", "pgvector", "FastAPI", "Python",
-  "AI Agents", "Agentic Workflows",
+  "Temporal", "Redis Streams", "LangMem", "FAISS", "LiteLLM",
 ])
 
 export const experiences: Experience[] = [
@@ -33,15 +33,18 @@ export const experiences: Experience[] = [
     period: "July 2026 — Present",
     periodShort: "2026 — Now",
     summary:
-      "Building AI Coworkers for Celeste — autonomous agents that plan, coordinate, and carry out complex workflows across connected tools.",
-    // Chips carry the themes; the skill tags below carry the stack — kept
-    // deliberately non-overlapping so the card never repeats itself.
-    impact: ["Generative AI", "Autonomous agents", "Knowledge graphs"],
-    // Intentionally empty while the role is new — the card collapses to summary +
-    // skills rather than restating the headline. Add quantified highlights here as
-    // the work ships and the "View N highlights" affordance comes back on its own.
-    responsibilities: [],
-    skills: ["AI Agents", "Agentic Workflows", "LLM Orchestration", "RAG", "Enterprise AI"],
+      "I built Desks, shared workspaces where a lead agent divides research among AI coworkers, tracks progress, and automatically messages you in Microsoft Teams, Slack, or Outlook when it needs a decision.",
+    impact: ["Multi-agent orchestration", "Episodic memory", "Hybrid tool search", "Code sandboxes"],
+    responsibilities: [
+      "Built episodic memory so agents can recall past decisions and their outcomes across conversations. Each user’s history stays private to their account and firm.",
+      "Mapped client aliases, relationships, and business rules into a versioned knowledge model so agents interpret questions using each firm’s own definitions.",
+      "Combined BM25 keyword search and FAISS vector search to shortlist up to 10 tools an agent can use, even when a firm connects hundreds.",
+      "Built isolated Azure sandboxes where AI agents execute Python, access user files on demand, and persist generated artifacts to Azure Blob Storage using SHA-256 content hashing to sync only modified files.",
+    ],
+    skills: [
+      "LangGraph", "Temporal", "LangMem", "pgvector", "Entity Resolution",
+      "BM25", "FAISS", "Python", "Azure Container Apps", "Azure Blob Storage", "SHA-256",
+    ],
   },
   {
     slug: "futurepath",
@@ -52,18 +55,17 @@ export const experiences: Experience[] = [
     period: "January 2024 — July 2026",
     periodShort: "2024 — 2026",
     summary:
-      "Built the AI agent infrastructure — multimodal RAG, multi-agent orchestration, evaluation pipelines, and an 80+ integration MCP layer — behind an enterprise automation platform for Fortune 500 pharma & finance.",
-    impact: ["100+ tickets/day", "80+ integrations", "10K+ docs indexed"],
+      "Built AI agents that handled 100+ IT and operations tickets a day for Fortune 500 pharma and finance teams.",
+    impact: ["100+ tickets/day", "80+ integrations", "10K+ documents"],
     responsibilities: [
-      "Architected AI agent infrastructure for an enterprise platform autonomously resolving business and IT operations at Fortune 500 pharma and finance clients — built the multimodal RAG layer with hybrid retrieval (pgvector + BM25 via RRF), cross-encoder reranking, and a vendor-agnostic embedding layer over 10K+ documents.",
-      "Built agent and RAG evaluation pipelines using DeepEval, RAGAS, and Langfuse — 200+ per-client test cases across tool-use reliability, task completion, faithfulness, and context precision — driving model selection and prompt iteration across OpenAI, Anthropic, and Gemini.",
-      "Developed a multi-agent orchestration platform on LangGraph and DeepAgents with manifest-driven agent definitions (config-as-code) — leveraging planning loops, sub-agent delegation, and file-system context management to autonomously execute multi-step IT and business operations workflows.",
-      "Architected an MCP orchestration layer spanning 80+ enterprise integrations (ServiceNow, Kubernetes, Splunk, Dynatrace, Azure, SAP, Salesforce) with multi-tenant credential injection and dynamic per-query skill selection — powering LangGraph autonomous AI and chat agents handling 100+ tickets daily across ITSM, observability, and ERP workflows.",
+      "Built search across 10,000+ documents using pgvector and BM25, then reranked passages with a cross-encoder.",
+      "Connected agents to ServiceNow, Splunk, Kubernetes, and SAP via MCP with client-specific credentials.",
+      "Orchestrated specialists with LangGraph and DeepAgents, saving the planner’s context to disk between steps.",
+      "Benchmarked GPT, Claude, and Gemini on 200+ cases per client, scoring tool use, task completion, and evidence for each answer.",
     ],
     skills: [
-      "RAG", "Hybrid Search", "Cross-Encoder Reranking", "LangGraph", "DeepAgents",
-      "MCP", "DeepEval", "RAGAS", "Langfuse", "pgvector", "FastAPI", "Python",
-      "ServiceNow", "Kubernetes",
+      "Hybrid Search", "pgvector", "BM25", "Cross-Encoder Reranking", "MCP",
+      "LangGraph", "DeepAgents", "DeepEval", "RAGAS", "Langfuse",
     ],
   },
   {
