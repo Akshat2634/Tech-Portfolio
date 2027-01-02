@@ -14,9 +14,9 @@ const stats = [
 ]
 
 const whatIDo = [
+  { icon: Layers,       label: "Autonomous agents and human approvals" },
   { icon: BrainCircuit, label: "Long-term memory and personalization" },
   { icon: Database,     label: "Entity resolution and hybrid retrieval" },
-  { icon: Layers,       label: "Multi-agent orchestration" },
   { icon: Code,         label: "Tool discovery and LLM evaluation" },
 ]
 
@@ -105,12 +105,12 @@ export default function About() {
         <h2 className="chapter-title">About me</h2>
         <div className="bio">
           <p>
-            I’m an AI engineer at Intapp, where I build long-term memory for agents
-            used by professional and financial services firms. When an analyst asks
-            for “active clients in my usual format,” the agent needs two things:
-            the analyst’s reporting preferences and the firm’s definition of an
-            active client. I work on how it retrieves both while keeping personal
-            memory private.
+            At Intapp, I build the systems behind Desks. Imagine an analyst
+            assigns a client report to an AI coworker and closes the tab.
+            The coworker can read the attached files, remember how the analyst
+            likes reports formatted, and draft one for review. If a step needs
+            approval, it saves its progress and waits. The analyst can come
+            back hours later and approve that one action.
           </p>
           <p className="mt-5">
             As the founding AI engineer at FuturePath AI, I built search and evaluation

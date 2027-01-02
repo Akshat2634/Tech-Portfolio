@@ -19,7 +19,7 @@ const chapters = [
     label: "MEMORY",
     title: "Your usual format.",
     description:
-      "Ask for a client report in your usual format. The agent can retrieve your layout preferences from a past conversation.",
+      "Assign a client report to an AI coworker on a Desk. It can recall how you asked it to format the last one.",
     stack: "Episodic memory · pgvector · Temporal",
   },
   {

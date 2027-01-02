@@ -67,7 +67,7 @@ export default async function Image() {
             lineHeight: 1.5,
           }}
         >
-          Agent memory · Hybrid retrieval · Multi-agent systems
+          Autonomous AI coworkers · Agent memory · Orchestration
         </div>
       </div>
     ),

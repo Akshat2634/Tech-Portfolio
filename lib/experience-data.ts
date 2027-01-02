@@ -33,9 +33,11 @@ export const experiences: Experience[] = [
     period: "July 2026 — Present",
     periodShort: "2026 — Now",
     summary:
-      "I develop Intapp’s AI platform for professional and financial services firms. My work spans agent memory, knowledge retrieval, and orchestration across enterprise tools.",
-    impact: ["Episodic memory", "Multi-agent orchestration", "Durable execution"],
+      "I helped build Desks at Intapp. Each Desk has a coordinating agent that assigns work to AI coworkers, tracks dependencies, and brings decisions back to the team.",
+    impact: ["Autonomous AI coworkers", "Human approvals", "Episodic memory"],
     responsibilities: [
+      "Built Temporal workflows that check task dependencies and skip LLM calls when no project has changed. If someone edits a project while the model is deciding, the workflow discards the outdated decision.",
+      "Built autonomous AI coworkers that respond to task assignments and @mentions. A run can pause for up to 24 hours for approval, then resume with permission to execute only the tool call the reviewer saw.",
       "Built long-term user memory with Temporal and pgvector. Retrieval ranks past decisions by relevance and recency within each user’s account and firm. Background jobs check recent deletions before saving a memory again.",
       "Developed a versioned ontology for each firm. Hybrid search maps names and aliases to business entities so agents can apply the right relationships, metrics, and business rules.",
       "Built an orchestrator that can run up to five specialist agents in parallel. They share files but keep separate conversation histories. Replaying the parent run reuses completed results.",
